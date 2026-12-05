@@ -43,7 +43,6 @@ class RevealTypingApp:
     def animate(self):
         if not self.running:
             return
-        # build display: revealed letters + changing placeholders
         display = ''
         for i, ch in enumerate(self.target):
             if i < self.revealed:
@@ -51,18 +50,17 @@ class RevealTypingApp:
             else:
                 display += random.choice(self.chars)
 
-        # update canvas text
+       
         self.canvas.itemconfigure(self.text_id, text=display)
 
-        # sometimes reveal next letter
-        # adjust speed: smaller delay -> faster
+
         if self.revealed < len(self.target):
-            # reveal next letter occasionally
+          
             if random.random() < 0.25:
                 self.revealed += 1
             self.root.after(80, self.animate)
         else:
-            # fully revealed, stop changing
+          
             self.running = False
 
 
@@ -72,9 +70,7 @@ if __name__ == '__main__':
         app = RevealTypingApp(root)
         root.mainloop()
     else:
-        # Fallback console mode when tkinter isn't available
-        # The target text is set in the code below (no terminal input)
-        # Set the text to reveal here (edit in code, not prompted in terminal):
+        
         target = '_Clear._'
         revealed = 0
         chars = string.ascii_letters + string.digits + string.punctuation
@@ -94,4 +90,4 @@ if __name__ == '__main__':
             else:
                 running = False
         print()
-        # exiting without waiting for Enter
+   
